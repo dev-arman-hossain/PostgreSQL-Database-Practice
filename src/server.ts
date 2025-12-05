@@ -1,5 +1,6 @@
 import express, { Request, Response } from "express";
-import initDB from "./database/db";
+
+import { initDB } from "./database/db";
 import { userRoute } from "./modules/user/user.route";
 
 const app = express();

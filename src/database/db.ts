@@ -5,7 +5,7 @@ export const pool = new Pool({
     "postgresql://neondb_owner:npg_2nfvF3WqJLtV@ep-muddy-bar-a8c3sflr-pooler.eastus2.azure.neon.tech/neondb?sslmode=require&channel_binding=require",
 });
 
-const initDB = async () => {
+export const initDB = async () => {
   await pool.query(`CREATE TABLE IF NOT EXISTS users (
         id SERIAL PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
@@ -16,5 +16,3 @@ const initDB = async () => {
     )`);
   console.log("Database connected");
 };
-
-export default initDB;

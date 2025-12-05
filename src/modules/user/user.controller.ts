@@ -1,5 +1,4 @@
 import { Request, Response } from "express";
-import { pool } from "../../database/db";
 import { userService } from "./user.service";
 
 const createUser = async (req: Request, res: Response) => {
@@ -11,7 +10,7 @@ const createUser = async (req: Request, res: Response) => {
       data: result.rows[0],
     });
   } catch {
-    res.status(500).json({
+    return res.status(500).json({
       success: false,
       message: "Something went wrong",
     });
