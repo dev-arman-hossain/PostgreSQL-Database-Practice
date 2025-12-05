@@ -1,0 +1,21 @@
+import express, { Request, Response } from "express";
+import initDB from "./database/db";
+import { userRoute } from "./modules/user/user.route";
+
+const app = express();
+app.use(express.json());
+
+initDB();
+
+app.use("/api/v1/users", userRoute);
+
+app.get("/", (req: Request, res: Response) => {
+  res.status(200).json({
+    message: "Hello World",
+    path: req.path,
+  });
+});
+
+app.listen(3000, () => {
+  console.log("Server is running on port 3000");
+});
